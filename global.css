@@ -1,3 +1,40 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ============================================
+   TYPOGRAPHY UTILITY CLASSES (Web + Mobile)
+   ============================================
+   Use these semantic classes for consistent typography.
+   These mirror the constants in app/styles/typography.ts
+   ============================================ */
+
+@layer components {
+  /* Headings */
+  .text-h1 { @apply text-2xl font-bold text-text-primary; }
+  .text-h2 { @apply text-xl font-semibold text-text-primary; }
+  .text-h3 { @apply text-lg font-semibold text-text-primary; }
+  .text-h4 { @apply text-base font-medium text-text-primary; }
+
+  /* Body */
+  .text-body-lg { @apply text-base text-text-secondary; }
+  .text-body { @apply text-sm text-text-secondary; }
+  .text-body-sm { @apply text-xs text-text-tertiary; }
+
+  /* Labels & Meta */
+  .text-label { @apply text-xs font-medium uppercase tracking-wide text-text-tertiary; }
+  .text-caption { @apply text-xs text-text-muted; }
+  .text-micro { @apply text-micro font-medium; }
+
+  /* Buttons */
+  .text-btn { @apply text-sm font-semibold; }
+  .text-btn-sm { @apply text-xs font-medium; }
+  .text-btn-lg { @apply text-base font-semibold; }
+
+  /* Special */
+  .text-nav-item { @apply text-sm font-medium; }
+  .text-tab-label { @apply text-xs font-medium; }
+  .text-badge { @apply text-micro font-medium; }
+  .text-card-title { @apply text-sm font-bold text-text-primary; }
+  .text-card-subtitle { @apply text-xs text-text-tertiary; }
+}

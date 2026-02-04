@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { useNotification } from "../context/NotificationContext";
 import { useUser } from "../context/UserContext";
+import { H2, MICRO, AVATAR_SM } from "../styles/typography";
 import NotificationDropdown from "./NotificationDropdown";
 import ProfileDropdown from "./ProfileDropdown";
 
@@ -42,7 +43,7 @@ export default function TopBar() {
           <TouchableOpacity onPress={handleOpenDrawer} className="p-1">
             <Menu color="#1f2937" size={28} />
           </TouchableOpacity>
-          <Text className="text-xl font-bold text-gray-800">Tổng quan</Text>
+          <Text className={H2}>Tổng quan</Text>
         </View>
 
         {/* RIGHT: Action Icons */}
@@ -54,8 +55,8 @@ export default function TopBar() {
           >
             <Bell color="#374151" size={24} />
             {unreadCount > 0 && (
-              <View className="absolute top-0 right-0 bg-[#dc2626] w-4 h-4 rounded-full items-center justify-center border border-white">
-                <Text className="text-[9px] text-white font-bold">
+              <View className="absolute top-0 right-0 bg-destructive w-4 h-4 rounded-full items-center justify-center border border-white">
+                <Text className={`${MICRO} text-white`}>
                   {unreadCount > 9 ? "9+" : unreadCount}
                 </Text>
               </View>
@@ -64,8 +65,8 @@ export default function TopBar() {
 
           {/* User Profile Button */}
           <TouchableOpacity onPress={toggleProfile}>
-            <View className="w-9 h-9 rounded-full bg-[#011f4b] items-center justify-center shadow-sm border border-gray-200">
-              <Text className="text-white font-bold text-xs">
+            <View className="w-9 h-9 rounded-full bg-primary items-center justify-center shadow-sm border border-gray-200">
+              <Text className={`${AVATAR_SM} text-white`}>
                 {user?.avatarInitials || "US"}
               </Text>
             </View>

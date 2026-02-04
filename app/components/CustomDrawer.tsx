@@ -11,6 +11,7 @@ import {
 } from "lucide-react-native";
 import React from "react";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { H1, BODY, NAV_ITEM } from "../styles/typography";
 
 const MENU_ITEMS = [
   { label: "Tổng quan", icon: Home, route: "/(tabs)" },
@@ -42,8 +43,8 @@ export default function CustomDrawerContent(
     <View className="flex-1 bg-sidebar pt-16 px-4">
       {/* Header */}
       <View className="mb-8 pl-2 border-l-4 border-primary">
-        <Text className="text-2xl font-bold text-primary">CEO Assistant</Text>
-        <Text className="text-gray-500 text-sm">
+        <Text className={`${H1} text-primary`}>CEO Assistant</Text>
+        <Text className={BODY}>
           Hỗ trợ cho các CEO
         </Text>
       </View>
@@ -62,7 +63,7 @@ export default function CustomDrawerContent(
             >
               <item.icon size={22} color={active ? "#ffffff" : "#4b5563"} />
               <Text
-                className={`ml-3 font-medium ${
+                className={`ml-3 ${NAV_ITEM} ${
                   active ? "text-white" : "text-foreground"
                 }`}
               >
@@ -76,7 +77,7 @@ export default function CustomDrawerContent(
 
         <TouchableOpacity className="flex-row items-center p-4 rounded-lg">
           <Info size={22} color="#4b5563" />
-          <Text className="ml-3 font-medium text-foreground">Về chúng tôi</Text>
+          <Text className={`ml-3 ${NAV_ITEM} text-foreground`}>Về chúng tôi</Text>
         </TouchableOpacity>
       </ScrollView>
     </View>

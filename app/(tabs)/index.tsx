@@ -13,6 +13,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { BADGE, BTN, H1, H3, BODY } from "../styles/typography";
 
 export default function DashboardScreen() {
   return (
@@ -30,18 +31,18 @@ export default function DashboardScreen() {
         >
           <View className="absolute inset-0 bg-black/30" />
           <View className="bg-white px-3 py-1 rounded-full self-start mb-2">
-            <Text className="text-primary font-bold text-xs uppercase">
+            <Text className={`${BADGE} text-primary uppercase`}>
               • KHUYẾN MÃI
             </Text>
           </View>
-          <Text className="text-white text-2xl font-bold mb-1">
+          <Text className={`${H1} text-white mb-1`}>
             Giảm 30% gói Enterprise
           </Text>
-          <Text className="text-white text-sm mb-4">
+          <Text className={`${BODY} text-white mb-4`}>
             Ưu đãi đặc biệt cho doanh nghiệp.
           </Text>
           <TouchableOpacity className="bg-white px-4 py-2 rounded-lg self-start">
-            <Text className="text-primary font-bold text-sm">Xem thêm</Text>
+            <Text className={`${BTN} text-primary`}>Xem thêm</Text>
           </TouchableOpacity>
         </ImageBackground>
       </View>
@@ -53,14 +54,14 @@ export default function DashboardScreen() {
             <DollarSign color="white" size={20} />
           </View>
           <View className="bg-white/20 px-3 py-1 rounded-full">
-            <Text className="text-white text-xs font-bold">Chi phí</Text>
+            <Text className={`${BADGE} text-white`}>Chi phí</Text>
           </View>
         </View>
 
-        <Text className="text-white text-lg font-bold mb-1">
+        <Text className={`${H3} text-white mb-1`}>
           Chi phí tháng này
         </Text>
-        <Text className="text-white/90 leading-6">
+        <Text className={`${BODY} text-white/90`}>
           Tổng chi: <Text className="font-bold underline">370tr</Text> | Nhân
           sự: {"\n"}
           <Text className="font-bold underline">180tr</Text> | Hoạt động:{" "}
@@ -95,10 +96,10 @@ export default function DashboardScreen() {
         </View>
 
         <View className="flex-1">
-          <Text className="text-white text-lg font-bold mb-1">
+          <Text className={`${H3} text-white mb-1`}>
             Nhóm Chỉ Số Tài Chính
           </Text>
-          <Text className="text-white/70 text-sm">
+          <Text className={`${BODY} text-white/70`}>
             Xem phân tích chi tiết các chỉ số: Sinh lời, Thanh khoản, Đòn bẩy...
           </Text>
         </View>

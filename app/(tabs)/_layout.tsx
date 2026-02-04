@@ -5,6 +5,10 @@ import { View } from "react-native";
 
 import TopBar from "../components/TopBar";
 
+// Tab bar typography: 12px medium (matches TAB_LABEL in typography.ts)
+const TAB_FONT_SIZE = 12;
+const TAB_FONT_WEIGHT = "500" as const;
+
 export default function TabLayout() {
   return (
     <Tabs
@@ -22,7 +26,8 @@ export default function TabLayout() {
         },
         tabBarActiveTintColor: "#011f4b",
         tabBarInactiveTintColor: "#9ca3af",
-        tabBarLabelStyle: { fontSize: 12, fontWeight: "500", marginTop: 4 },
+        // Using typography scale: text-xs (12px) font-medium (500)
+        tabBarLabelStyle: { fontSize: TAB_FONT_SIZE, fontWeight: TAB_FONT_WEIGHT, marginTop: 4 },
       }}
     >
       <Tabs.Screen

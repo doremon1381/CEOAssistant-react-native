@@ -9,6 +9,7 @@ import {
 } from "react-native";
 import { useNotification } from "../context/NotificationContext";
 import { FileText, Bell, AlertCircle } from "lucide-react-native";
+import { H3, BTN_SM, NOTIFICATION_TITLE, NOTIFICATION_BODY, MICRO, BTN } from "../styles/typography";
 
 interface Props {
   visible: boolean;
@@ -55,9 +56,9 @@ export default function NotificationDropdown({ visible, onClose }: Props) {
           >
             {/* Header */}
             <View className="flex-row justify-between items-center p-4 border-b border-gray-100 bg-white">
-              <Text className="text-lg font-bold text-gray-800">Thông báo</Text>
+              <Text className={H3}>Thông báo</Text>
               <TouchableOpacity onPress={markAllAsRead}>
-                <Text className="text-blue-600 text-sm font-medium">
+                <Text className={`${BTN_SM} text-secondary`}>
                   Đánh dấu đã đọc
                 </Text>
               </TouchableOpacity>
@@ -78,18 +79,18 @@ export default function NotificationDropdown({ visible, onClose }: Props) {
                   <View className="flex-1">
                     <View className="flex-row justify-between items-start">
                       <Text
-                        className={`text-sm mb-1 text-gray-800 ${item.isRead ? "font-medium" : "font-bold"}`}
+                        className={`${NOTIFICATION_TITLE} mb-1 ${item.isRead ? "font-medium" : "font-bold"}`}
                       >
                         {item.title}
                       </Text>
                       {!item.isRead && (
-                        <View className="w-2 h-2 rounded-full bg-blue-600 mt-1.5" />
+                        <View className="w-2 h-2 rounded-full bg-secondary mt-1.5" />
                       )}
                     </View>
-                    <Text className="text-gray-500 text-xs mb-2 leading-4">
+                    <Text className={`${NOTIFICATION_BODY} mb-2`}>
                       {item.message}
                     </Text>
-                    <Text className="text-gray-400 text-[10px]">
+                    <Text className={`${MICRO} text-text-muted`}>
                       {item.time}
                     </Text>
                   </View>
@@ -99,7 +100,7 @@ export default function NotificationDropdown({ visible, onClose }: Props) {
 
             {/* Footer */}
             <TouchableOpacity className="p-3 bg-gray-50 items-center border-t border-gray-100">
-              <Text className="text-blue-600 font-medium text-sm">
+              <Text className={`${BTN} text-secondary`}>
                 Xem tất cả thông báo
               </Text>
             </TouchableOpacity>

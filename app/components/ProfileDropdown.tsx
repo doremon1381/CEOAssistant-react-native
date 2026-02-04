@@ -8,6 +8,7 @@ import {
   View,
 } from "react-native";
 import { useUser } from "../context/UserContext";
+import { H4, CAPTION, BODY_SM, NAV_ITEM, AVATAR_MD } from "../styles/typography";
 
 interface Props {
   visible: boolean;
@@ -27,30 +28,30 @@ export default function ProfileDropdown({ visible, onClose }: Props) {
           >
             {/* Header: User Info */}
             <View className="p-4 bg-gray-50/50 flex-row items-center border-b border-gray-100">
-              <View className="w-10 h-10 rounded-full bg-[#011f4b] items-center justify-center mr-3">
-                <Text className="text-white font-bold text-sm">
+              <View className="w-10 h-10 rounded-full bg-primary items-center justify-center mr-3">
+                <Text className={`${AVATAR_MD} text-white`}>
                   {user.avatarInitials}
                 </Text>
               </View>
               <View>
-                <Text className="font-bold text-gray-800 text-base">
+                <Text className={H4}>
                   {user.name}
                 </Text>
-                <Text className="text-gray-500 text-xs">{user.email}</Text>
+                <Text className={CAPTION}>{user.email}</Text>
               </View>
             </View>
 
             {/* Details Section */}
             <View className="p-4 border-b border-gray-100">
               <View className="flex-row justify-between mb-1">
-                <Text className="text-gray-400 text-xs">Ngành:</Text>
-                <Text className="text-gray-700 text-xs font-medium">
+                <Text className={CAPTION}>Ngành:</Text>
+                <Text className={`${BODY_SM} font-medium`}>
                   {user.industry}
                 </Text>
               </View>
               <View className="flex-row justify-between">
-                <Text className="text-gray-400 text-xs">Quy mô:</Text>
-                <Text className="text-gray-700 text-xs font-medium">
+                <Text className={CAPTION}>Quy mô:</Text>
+                <Text className={`${BODY_SM} font-medium`}>
                   {user.companySize}
                 </Text>
               </View>
@@ -60,14 +61,14 @@ export default function ProfileDropdown({ visible, onClose }: Props) {
             <View className="p-2">
               <TouchableOpacity className="flex-row items-center p-3 rounded-lg active:bg-gray-50">
                 <User size={18} color="#4b5563" />
-                <Text className="ml-3 text-gray-700 text-sm font-medium">
+                <Text className={`ml-3 ${NAV_ITEM} text-text-secondary`}>
                   Xem hồ sơ
                 </Text>
               </TouchableOpacity>
 
               <TouchableOpacity className="flex-row items-center p-3 rounded-lg active:bg-gray-50">
                 <Settings size={18} color="#4b5563" />
-                <Text className="ml-3 text-gray-700 text-sm font-medium">
+                <Text className={`ml-3 ${NAV_ITEM} text-text-secondary`}>
                   Cài đặt
                 </Text>
               </TouchableOpacity>
@@ -82,7 +83,7 @@ export default function ProfileDropdown({ visible, onClose }: Props) {
                 }}
               >
                 <LogOut size={18} color="#dc2626" />
-                <Text className="ml-3 text-red-600 text-sm font-medium">
+                <Text className={`ml-3 ${NAV_ITEM} text-destructive`}>
                   Đăng xuất
                 </Text>
               </TouchableOpacity>
