@@ -1,98 +1,127 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import {
+  ChevronRight,
+  CreditCard,
+  DollarSign,
+  PieChart,
+  TrendingUp,
+} from "lucide-react-native";
+import React from "react";
+import {
+  ImageBackground,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+export default function DashboardScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <ScrollView
+      className="flex-1 bg-background px-4 py-2"
+      showsVerticalScrollIndicator={false}
+    >
+      {/* 1. Promotion Card */}
+      <View className="h-44 w-full rounded-2xl overflow-hidden mb-5 relative bg-gray-300">
+        <ImageBackground
+          source={{
+            uri: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1000&auto=format&fit=crop",
+          }}
+          className="flex-1 justify-center px-5 bg-cover"
+        >
+          <View className="absolute inset-0 bg-black/30" />
+          <View className="bg-white px-3 py-1 rounded-full self-start mb-2">
+            <Text className="text-primary font-bold text-xs uppercase">
+              • KHUYẾN MÃI
+            </Text>
+          </View>
+          <Text className="text-white text-2xl font-bold mb-1">
+            Giảm 30% gói Enterprise
+          </Text>
+          <Text className="text-white text-sm mb-4">
+            Ưu đãi đặc biệt cho doanh nghiệp.
+          </Text>
+          <TouchableOpacity className="bg-white px-4 py-2 rounded-lg self-start">
+            <Text className="text-primary font-bold text-sm">Xem thêm</Text>
+          </TouchableOpacity>
+        </ImageBackground>
+      </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      {/* 2. Orange Expense Card */}
+      <View className="bg-[#f97316] w-full rounded-2xl p-5 mb-5 shadow-sm">
+        <View className="flex-row items-center gap-2 mb-2">
+          <View className="bg-white/20 p-2 rounded-lg">
+            <DollarSign color="white" size={20} />
+          </View>
+          <View className="bg-white/20 px-3 py-1 rounded-full">
+            <Text className="text-white text-xs font-bold">Chi phí</Text>
+          </View>
+        </View>
+
+        <Text className="text-white text-lg font-bold mb-1">
+          Chi phí tháng này
+        </Text>
+        <Text className="text-white/90 leading-6">
+          Tổng chi: <Text className="font-bold underline">370tr</Text> | Nhân
+          sự: {"\n"}
+          <Text className="font-bold underline">180tr</Text> | Hoạt động:{" "}
+          <Text className="font-bold underline">120tr</Text> |...
+        </Text>
+
+        {/* Pagination Dots */}
+        <View className="flex-row mt-4 gap-1">
+          <View className="w-1.5 h-1.5 rounded-full bg-white/50" />
+          <View className="w-1.5 h-1.5 rounded-full bg-white/50" />
+          <View className="w-4 h-1.5 rounded-full bg-white" />
+          <View className="w-1.5 h-1.5 rounded-full bg-white/50" />
+        </View>
+      </View>
+
+      {/* 3. Quick Action Grid */}
+      <View className="flex-row justify-between mb-5">
+        <ActionIcon icon={PieChart} color="#10b981" bg="#d1fae5" />
+        <ActionIcon icon={DollarSign} color="#10b981" bg="#d1fae5" />
+        <ActionIcon icon={TrendingUp} color="#f59e0b" bg="#fef3c7" />
+        <ActionIcon icon={CreditCard} color="#ef4444" bg="#fee2e2" />
+      </View>
+
+      {/* 4. Financial Index Card */}
+      <TouchableOpacity className="bg-primary rounded-2xl p-5 mb-10 flex-row items-center shadow-md">
+        <View className="bg-white/10 w-12 h-16 rounded-lg mr-4 items-center justify-end pb-2">
+          <View className="flex-row gap-1 items-end">
+            <View className="w-1 h-3 bg-white rounded-t-sm" />
+            <View className="w-1 h-6 bg-white rounded-t-sm" />
+            <View className="w-1 h-4 bg-white rounded-t-sm" />
+          </View>
+        </View>
+
+        <View className="flex-1">
+          <Text className="text-white text-lg font-bold mb-1">
+            Nhóm Chỉ Số Tài Chính
+          </Text>
+          <Text className="text-white/70 text-sm">
+            Xem phân tích chi tiết các chỉ số: Sinh lời, Thanh khoản, Đòn bẩy...
+          </Text>
+        </View>
+
+        <ChevronRight color="white" size={24} />
+      </TouchableOpacity>
+    </ScrollView>
   );
 }
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
+// Helper component for Grid Icons
+const ActionIcon = ({
+  icon: Icon,
+  color,
+  bg,
+}: {
+  icon: React.ComponentType<{ size: number; color: string }>;
+  color: string;
+  bg: string;
+}) => (
+  <TouchableOpacity className="w-[80px] h-[80px] rounded-2xl items-center justify-center shadow-sm bg-white">
+    <View style={{ backgroundColor: bg }} className="p-2 rounded-full mb-1">
+      <Icon size={24} color={color} />
+    </View>
+  </TouchableOpacity>
+);
